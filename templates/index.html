@@ -1,0 +1,214 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Customer Segmentation Dashboard</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+    <div class="page-shell">
+        <nav class="topbar">
+            <div class="brand-block">
+                <div class="brand-mark"><i class="fa-solid fa-chart-line"></i></div>
+                <div>
+                    <div class="brand-title">Segment AI Studio</div>
+                    <div class="brand-subtitle">Customer Intelligence Platform</div>
+                </div>
+            </div>
+            <div class="topbar-actions">
+                <span class="status-pill"><i class="fa-solid fa-sparkles"></i> ML Ready</span>
+                <span class="status-pill"><i class="fa-solid fa-database"></i> Mall Customers</span>
+                <a href="#" class="topbar-link"><i class="fa-brands fa-github"></i> GitHub</a>
+                <a href="#insights" class="topbar-link"><i class="fa-solid fa-circle-info"></i> About</a>
+            </div>
+        </nav>
+
+        <section class="hero-card">
+            <div class="hero-copy">
+                <div class="eyebrow">AI Analytics Dashboard</div>
+                <h1>Customer Segmentation using K-Means Clustering</h1>
+                <p>AI-powered customer analytics for intelligent business decisions, premium targeting, and actionable growth strategy.</p>
+                <div class="hero-actions">
+                    <a href="#prediction" class="btn btn-primary btn-lg">Explore Prediction</a>
+                    <a href="#charts" class="btn btn-outline-light btn-lg">View Insights</a>
+                </div>
+            </div>
+            <div class="hero-visual" aria-hidden="true">
+                <div class="visual-card">
+                    <div class="visual-ring"></div>
+                    <div class="visual-grid">
+                        <span></span><span></span><span></span><span></span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section class="stats-grid">
+            <article class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-database"></i></div>
+                <div class="stat-number">200</div>
+                <div class="stat-label">Dataset Size</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-layer-group"></i></div>
+                <div class="stat-number">4</div>
+                <div class="stat-label">Optimal Clusters</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-chart-pie"></i></div>
+                <div class="stat-number">0.64</div>
+                <div class="stat-label">Silhouette Score</div>
+            </article>
+            <article class="stat-card">
+                <div class="stat-icon"><i class="fa-solid fa-bolt"></i></div>
+                <div class="stat-number">Live</div>
+                <div class="stat-label">Model Status</div>
+            </article>
+        </section>
+
+        <section class="dashboard-grid">
+            <div class="panel-card" id="prediction">
+                <div class="panel-header">
+                    <div>
+                        <div class="eyebrow">Prediction Studio</div>
+                        <h3>Customer Profile Analysis</h3>
+                    </div>
+                    <div class="panel-badge"><i class="fa-solid fa-magic"></i> Smart Form</div>
+                </div>
+                <form method="post" class="modern-form">
+                    <div class="form-floating">
+                        <select class="form-select" id="gender" name="gender" required>
+                            <option value="">Select gender</option>
+                            <option value="Male">Male</option>
+                            <option value="Female">Female</option>
+                            <option value="Unknown">Unknown</option>
+                        </select>
+                        <label for="gender"><i class="fa-solid fa-venus-mars"></i> Gender</label>
+                    </div>
+                    <div class="form-floating">
+                        <input class="form-control" id="age" type="number" name="age" min="0" max="100" step="1" required>
+                        <label for="age"><i class="fa-solid fa-user"></i> Age</label>
+                    </div>
+                    <div class="form-floating">
+                        <input class="form-control" id="annual_income_rupees" type="number" name="annual_income_rupees" min="0" step="1" placeholder="e.g. 1200000" required>
+                        <label for="annual_income_rupees"><i class="fa-solid fa-wallet"></i> Annual Income (₹ per year)</label>
+                        <input type="hidden" id="annual_income_hidden" name="annual_income" value="">
+                    </div>
+                    <div class="form-floating">
+                        <input class="form-control" id="spending_score" type="number" name="spending_score" min="0" max="100" step="1" required>
+                        <label for="spending_score"><i class="fa-solid fa-cart-shopping"></i> Spending Score (1-100)</label>
+                    </div>
+                    <div class="button-row">
+                        <button class="btn btn-primary btn-lg" type="submit"><i class="fa-solid fa-magnifying-glass"></i> Predict Segment</button>
+                        <button class="btn btn-outline-secondary btn-lg" type="reset"><i class="fa-solid fa-rotate-left"></i> Reset</button>
+                    </div>
+                </form>
+                {% if error %}
+                <div class="alert alert-danger mt-3" role="alert">{{ error }}</div>
+                {% endif %}
+                <div class="loading-state d-none" data-loading-state>
+                    <div class="spinner"></div>
+                    <p>Analyzing customer profile...</p>
+                </div>
+            </div>
+
+            <div class="panel-card panel-stack" id="prediction-result-panel">
+                <div class="panel-header">
+                    <div>
+                        <div class="eyebrow">Prediction Outcome</div>
+                        <h3>Cluster Intelligence</h3>
+                    </div>
+                    <div class="panel-badge success"><i class="fa-solid fa-circle-check"></i> Active</div>
+                </div>
+                {% if cluster_id is not none and insight is not none %}
+                <div class="result-card" data-result-card>
+                    <div class="result-top">
+                        <div>
+                            <div class="result-label">Cluster Number</div>
+                            <div class="result-value">{{ cluster_id }}</div>
+                        </div>
+                        <div class="seg-badge">Premium Segment</div>
+                    </div>
+                    <div class="insight-list">
+                        <div class="insight-item">
+                            <i class="fa-solid fa-bullseye"></i>
+                            <div><strong>Description</strong><p>{{ insight.description }}</p></div>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fa-solid fa-lightbulb"></i>
+                            <div><strong>Recommendation</strong><p>{{ insight.recommendation }}</p></div>
+                        </div>
+                        <div class="insight-item">
+                            <i class="fa-solid fa-chart-simple"></i>
+                            <div><strong>Marketing Strategy</strong><p>{{ insight.strategy }}</p></div>
+                        </div>
+                    </div>
+                </div>
+                {% else %}
+                <div class="empty-state">
+                    <i class="fa-solid fa-brain"></i>
+                    <h4>Awaiting customer profile</h4>
+                    <p>Submit the form to reveal the customer segment and recommended campaign strategy.</p>
+                </div>
+                {% endif %}
+            </div>
+        </section>
+
+        <section class="panel-card charts-section" id="charts">
+            <div class="panel-header">
+                <div>
+                    <div class="eyebrow">Visualization Layer</div>
+                    <h3>Analytics Workspace</h3>
+                </div>
+                <div class="panel-badge"><i class="fa-solid fa-expand"></i> Fullscreen Ready</div>
+            </div>
+            <div class="chart-grid">
+                {% for file in output_files %}
+                <div class="chart-card">
+                    <div class="chart-title-row">
+                        <div>
+                            <h4>{{ file.replace('_', ' ').replace('.png', '') }}</h4>
+                            <p>Generated insight chart</p>
+                        </div>
+                        <div class="chart-actions">
+                            <i class="fa-solid fa-expand"></i>
+                            <i class="fa-solid fa-download"></i>
+                        </div>
+                    </div>
+                    <img src="{{ url_for('serve_output', filename=file) }}" alt="Visualization for {{ file }}">
+                </div>
+                {% endfor %}
+            </div>
+        </section>
+
+        <section class="panel-card insights-section" id="insights">
+            <div class="panel-header">
+                <div>
+                    <div class="eyebrow">Business Intelligence</div>
+                    <h3>Segment Recommendations</h3>
+                </div>
+            </div>
+            <div class="insight-cards">
+                <article class="mini-card"><i class="fa-solid fa-crown"></i><h4>Premium Customers</h4><p>Luxury offers and VIP perks.</p></article>
+                <article class="mini-card"><i class="fa-solid fa-arrow-trend-up"></i><h4>High Spending</h4><p>Cross-sell and upsell pathways.</p></article>
+                <article class="mini-card"><i class="fa-solid fa-gift"></i><h4>Loyalty Program</h4><p>Retention rewards and engagement.</p></article>
+                <article class="mini-card"><i class="fa-solid fa-tags"></i><h4>Value Offers</h4><p>Discount-led acquisition journeys.</p></article>
+            </div>
+        </section>
+    </div>
+
+    <footer class="page-footer">
+        <div>Segment AI Studio</div>
+        <div>Built for portfolio and internship excellence</div>
+        <div>Version 1.0</div>
+    </footer>
+
+    <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>
